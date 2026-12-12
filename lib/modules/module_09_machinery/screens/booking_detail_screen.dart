@@ -334,3 +334,44 @@ class _MachineBookingDetailScreenState extends State<MachineBookingDetailScreen>
     );
   }
 }
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: MachineryDetails()));
+}
+
+class MachineryDetails extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Machinery Details")),
+      body: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Image.network(
+              "https://example.com/tractor.jpg",
+              height: 150,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+            SizedBox(height: 15),
+            Text("Tractor", style: TextStyle(fontSize: 24)),
+            Text("Price: Rs. 25,00,000"),
+            Text("Model: MF 240"),
+            Text("Horse Power: 50 HP"),
+            Text("Condition: New"),
+            Text("Owner: Ali Ahmed"),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () {},
+              child: Text("Contact Owner"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
