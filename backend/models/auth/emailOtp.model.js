@@ -1,3 +1,4 @@
+// emailOtp.model — DATA ACCESS LAYER (module: auth). Mongoose model(s) for MongoDB.
 const mongoose = require('mongoose');
 
 const emailOtpSchema = new mongoose.Schema(
