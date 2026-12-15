@@ -132,3 +132,45 @@ class MaintenanceScreen extends StatelessWidget {
     );
   }
 }
+import 'package:flutter/material.dart';
+
+class MaintenanceScreen extends StatelessWidget {
+  const MaintenanceScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.build_circle_outlined,
+                  size: 96, color: Colors.orange),
+              const SizedBox(height: 24),
+              const Text(
+                'ऐप अभी मेंटेनेंस में है',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'हम कुछ सुधार कर रहे हैं। कृपया थोड़ी देर बाद फिर कोशिश करें।',
+                style: TextStyle(fontSize: 16, color: Colors.grey),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: () {
+                  // यहाँ दोबारा चेक करने का लॉजिक डालें
+                },
+                child: const Text('दोबारा कोशिश करें'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
