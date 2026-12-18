@@ -1,7 +1,7 @@
 # AgriSphere — Requirements Traceability (Report Chapter 3)
 
 Every functional requirement from Table 3.1 / the revised statements in Table 3.4, mapped to the screen that shows it, the API that implements it, and the automatic check.
-Run the check with `npm run demo:check` in `backend` (78 steps, all must pass), then `npm run seed:demo` to reset the demo data.
+Run the check with `npm run demo:check` in `backend` (132 steps, all must pass), then `npm run seed:demo` to reset the demo data.
 
 Screens are under `lib/presentation/<module>/screens/`. APIs are under `/api/agri` unless they start with `/auth`.
 
@@ -9,9 +9,9 @@ Screens are under `lib/presentation/<module>/screens/`. APIs are under `/api/agr
 
 | FR | Requirement (revised) | Screen | API | Checked |
 |---|---|---|---|---|
-| FR-01 | Register as Farmer, Machinery Owner, Warehouse Owner, Market Person or Fertilizer Supplier with name, mobile number, password and role; reject a mobile number already registered | `auth/signup_screen` (mobile number required), `role_selection_screen` | `POST /api/auth/signup` | ✔ duplicate mobile refused, weak password refused |
-| FR-02 | Log in with mobile number and password; error for invalid credentials | `auth/login_screen` ("Mobile number or email") | `POST /api/auth/login` | ✔ mobile login, wrong password refused |
-| FR-03 | Update profile | `auth/profile_screen`, `account_screen` | `PUT /profile` | ✔ |
+| FR-01 | Register as Farmer, Machinery Owner, Warehouse Owner, Market Person or Fertilizer Supplier with name, **email**, password and role; reject an email already registered. *(The report says mobile number. Changed to email because the email is what we verify; the mobile number is asked at the first order or booking and kept on the profile.)* | `auth/signup_screen` (name, email, password), `role_selection_screen`, `shared/widgets/contact_prompt` (mobile number and address, asked once) | `POST /api/auth/signup`, `PUT /profile` | ✔ email-only sign-up, duplicate email refused, weak password refused |
+| FR-02 | Log in with **email** and password; error for invalid credentials | `auth/login_screen` ("Email"); Change password → *Forgot password?* | `POST /api/auth/login` | ✔ email login, wrong password refused |
+| FR-03 | Update profile | `auth/profile_screen`, `account_screen` | `PUT /profile` | ✔ wrong mobile number refused; phone and address saved at the first order |
 
 Password rule (UC-01, NFR): at least 8 characters with uppercase, lowercase, number and special character, checked in the app (`business/shared/validators.dart`) and on the server.
 
@@ -93,6 +93,22 @@ Password rule (UC-01, NFR): at least 8 characters with uppercase, lowercase, num
 | FR | Requirement | Screen | API | Checked |
 |---|---|---|---|---|
 | FR-54 | In-app notification when an order, request or payment is created or changes status, and on tracking updates | `notifications/` (bell icon) + push | `GET /notifications`; `services/notification.service.js` called from every controller | ✔ |
+
+## Extra features beyond the report (checked by `demo:check`)
+
+| Feature | Module | API | Check |
+|---|---|---|---|
+| Cart holds stock 30 min; machinery / storage requests hold their slot / space 30 min, then expire | Marketplace, Machinery, Warehouse | `config/holds.js`, `services/holds.service.js` | HOLD steps |
+| Warehouse space per storage type, counted for the dates asked | Warehouse | `GET /warehouses/:id?from=&days=` | SPACE steps |
+| Fertilizer calculator (crop + acres → bags → cheapest suppliers → cart) | Fertilizer Supplier | `GET /fertilizer-plan?crop=&acres=` | CALC |
+| Availability calendar | Machinery, Warehouse | `GET /machinery/:id` (`bookedSlots`), `GET /warehouses/:id/calendar` | CAL |
+| Sell stored crop on the marketplace | Warehouse + Marketplace | `POST /storage-bookings/:id/sell` | SELL |
+| Price alerts | Marketplace | `GET/POST /price-alerts`, `DELETE /price-alerts/:id`, `GET /market-price` | PRICE |
+| Warehouse receipt PDF with QR check | Warehouse | `GET /storage-bookings/:id/receipt`, `GET /receipts/storage/:id/:code` | RCPT |
+| Out-of-range temperature / humidity alert | Warehouse | `POST /storage-bookings/:id/readings` (`alert`, `safeRange`) | ALERT |
+| Per-acre price, transport charge, diesel estimate, group booking | Machinery | `POST /machinery/:id/book` with `rateUnit: 'acre'`, `group` | ACRE |
+| Batch number, expiry date, verified-only filter | Fertilizer Supplier | `POST /supplier/products`, `GET /listings?verified=1` | EXPIRY, VERIFY |
+| Owner usage, last 30 days | Machinery, Warehouse | `GET /machinery-owner/usage`, `GET /warehouse-owner/usage` | USAGE |
 
 ## Non-Functional Requirements
 

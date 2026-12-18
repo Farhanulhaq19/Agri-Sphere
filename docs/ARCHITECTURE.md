@@ -28,7 +28,7 @@ flowchart LR
   end
 
   subgraph External["External services"]
-    CLAUDE[Claude API\nAgriChatBot + Crop Doctor]
+    CLAUDE[Groq free AI\nAgriChatBot]
     OSM[OpenStreetMap\ntiles + Nominatim]
     METEO[Open-Meteo\nweather]
     FCM[Firebase Cloud Messaging]
@@ -84,7 +84,7 @@ flowchart LR
   F --- UC2[Sell produce]
   F --- UC3[Rent machinery]
   F --- UC4[Store crop in warehouse]
-  F --- UC5[Ask expert / AgriChatBot / Crop Doctor]
+  F --- UC5[Ask expert / AgriChatBot]
   B((Buyer)) --- UC6[Browse, filter, save, chat]
   B --- UC7[Checkout: COD / Easypaisa / Card]
   B --- UC8[Track order & review]
@@ -145,12 +145,6 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-  P[Farmer takes leaf photo] --> R[POST /ai/diagnose]
-  R --> C[Claude vision\nstructured JSON]
-  C --> D[Disease, confidence, severity,\ntreatment, prevention]
-  D --> H[(Saved to history)]
-  D --> X{Low confidence or severe?}
-  X -- yes --> EX[Suggest asking a human expert]
   Q[Question in AgriChatBot] --> CH[POST /ai/chat]
   CH --> C2[Claude, Pakistani farming context,\nEnglish or Urdu]
   C2 --> A[Answer + follow-up suggestions]

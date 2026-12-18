@@ -22,7 +22,7 @@ Total time: about 30 minutes. Everything below is free-tier.
 | Variable | Value |
 |---|---|
 | `MONGO_URI` | the Atlas string from step 1 |
-| `ANTHROPIC_API_KEY` | your key from console.anthropic.com (AgriChatBot + Crop Doctor) |
+| `GROQ_API_KEY` | your free key from console.groq.com (AgriChatBot) |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | full contents of the Firebase service-account JSON (step 4) |
 | `ADMIN_EMAILS` | your admin email(s), comma separated |
 | `EMAIL_USER` / `EMAIL_PASS` | optional, for real OTP emails (Gmail app password) |
@@ -30,7 +30,7 @@ Total time: about 30 minutes. Everything below is free-tier.
 `JWT_SECRET` is generated automatically.
 
 4. Wait for **Live**, then open `https://YOUR-SERVICE.onrender.com/api/health`. It should show `"db":"connected"`.
-5. Load demo data once: Render → your service → **Shell** → `npm run seed:demo`.
+5. Demo accounts and data are created automatically on every deploy (`npm ci && node scripts/seed-demo.js`).
 
 > **Good to know:** the free plan sleeps after 15 minutes idle; the first request then takes ~30 s.
 > Open the health link a minute before your demo. Uploaded photos are lost on redeploy unless you add a
@@ -39,15 +39,21 @@ Total time: about 30 minutes. Everything below is free-tier.
 ## 3. Android app (APK)
 
 ```powershell
-flutter build apk --release --dart-define=API_HOST=https://YOUR-SERVICE.onrender.com
+flutter build apk --release --split-per-abi --dart-define=API_HOST=https://YOUR-SERVICE.onrender.com
 ```
 
-The APK is in `build\app\outputs\flutter-apk\app-release.apk`. Copy it to any phone and install.
+Install `build\app\outputs\flutter-apk\app-arm64-v8a-release.apk` (almost every phone from the last 6 years).
+Very old phones need `app-armeabi-v7a-release.apk`. Send it on WhatsApp and tap it to install.
+
+Release builds are signed with `android/app/agrisphere-release.jks` (password in `android/key.properties`).
+Both are git-ignored: **back them up** (e.g. Google Drive). Without them you can't publish updates to the same app.
+For Google sign-in, add an Android OAuth client in Google Cloud for package `com.agrisphere.app`
+with the release key's SHA-1 (and the debug SHA-1 for test builds).
 
 ## 4. Push notifications: Firebase
 
 1. **console.firebase.google.com** → *Add project* (Analytics not needed).
-2. *Add app* → **Android** → package name `com.example.agrisphere` → download **`google-services.json`**
+2. *Add app* → **Android** → package name `com.agrisphere.app` → download **`google-services.json`**
    → put it in `android/app/` (the build picks it up automatically).
 3. *Project settings* → *Service accounts* → **Generate new private key** → this JSON file is secret:
    - local: save it as `backend/firebase-service-account.json` and set `FIREBASE_SERVICE_ACCOUNT=./firebase-service-account.json` in `backend/.env`

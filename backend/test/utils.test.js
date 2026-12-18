@@ -139,7 +139,7 @@ test('whenText(): human friendly due dates', () => {
 });
 
 // ---------------------------------------------------------------- input sanitizing
-const { clean, cleanQuery } = require('../utils/sanitize');
+const { clean, cleanQuery } = require('../middleware/sanitize.middleware');
 
 test('clean(): removes MongoDB operators and prototype tricks from request bodies', () => {
   const out = clean({ email: { $ne: '' }, name: 'Ali', 'a.b': 1, __proto__: { admin: true }, nested: { $where: 'x', ok: 1 } });

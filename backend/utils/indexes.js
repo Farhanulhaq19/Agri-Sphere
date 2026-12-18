@@ -1,8 +1,8 @@
 // Indexes for the queries the app runs most. createIndex is a no-op if the index already exists.
 async function ensureIndexes() {
-  const { Listing, Order, CartItem, Notification, Crop } = require('../models/agri');
-  const { Machine, MachineBooking } = require('../models/machinery');
-  const { Warehouse, StorageBooking } = require('../models/warehouse');
+  const { Listing } = require('../models/product_selling/listing.model'); const { Order } = require('../models/product_selling/order.model'); const { CartItem } = require('../models/product_selling/cart.model'); const { Notification } = require('../models/notifications/notification.model'); const { Crop } = require('../models/farm/crop.model');
+  const { Machine, MachineBooking } = require('../models/machinery/machinery.model');
+  const { Warehouse, StorageBooking } = require('../models/warehouse/warehouse.model');
   const jobs = [
     [Listing, { status: 1, quantityKg: 1, createdAt: -1 }],
     [Listing, { category: 1, createdAt: -1 }],
@@ -24,5 +24,18 @@ async function ensureIndexes() {
   for (const [M, keys] of jobs) {
     try { await M.collection.createIndex(keys); } catch (e) { console.warn('Index skipped:', e.message); }
   }
+  await phoneNotUnique();
 }
-module.exports = { ensureIndexes };
+
+// Sign-up is by email now; the mobile number is asked later (first order or booking) and
+// may be shared (one family phone, the demo accounts). Older databases still have a UNIQUE
+// index on users.phone from when people signed up with their number: replace it.
+async function phoneNotUnique() {
+  try {
+    const users = require('../models/auth/user.model').collection;
+    const old = (await users.indexes()).find(i => i.name === 'phone_1');
+    if (old && old.unique) await users.dropIndex('phone_1');
+    await users.createIndex({ phone: 1 });
+  } catch (e) { console.warn('Phone index skipped:', e.message); }
+}
+module.exports = { ensureIndexes, phoneNotUnique };

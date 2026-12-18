@@ -42,6 +42,6 @@ jobs:
       - run: npm install
       - run: node --check server.js
       - name: Syntax check every backend file
-        run: for f in $(find routes models utils scripts -name '*.js'); do node --check "$f" || exit 1; done
+        run: for f in $(find routes controllers models services middleware config utils scripts -name '*.js'); do node --check "$f" || exit 1; done
       - name: Unit tests
         run: npm test

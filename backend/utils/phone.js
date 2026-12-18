@@ -14,10 +14,8 @@ async function requirePhone(me, given, profile) {
   if (!phone) throw bad('Enter your mobile number so buyers can contact you');
   if (!PK_MOBILE.test(phone)) throw bad('Enter a valid mobile number, e.g. 03001234567');
   // remember it on the profile so the next form is filled in automatically
-  if (!me.demo) {
-    const { Profile } = require('../models/agri');
-    await Profile.updateOne({ user: me.id, $or: [{ phone: { $exists: false } }, { phone: '' }] }, { $set: { phone } });
-  }
+  // (and on the account, if sign-up did not ask for it)
+  if (!me.demo) await require('../services/contact.service').rememberContact(me, { phone });
   return phone;
 }
 

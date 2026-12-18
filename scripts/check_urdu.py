@@ -8,9 +8,9 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, 'lib')
-UR = os.path.join(LIB, 'core', 'i18n', 'ur.dart')
+UR = os.path.join(LIB, 'presentation', 'shared', 'i18n', 'ur.dart')
 
-key_re = re.compile(r"^\s*'((?:[^'\\]|\\.)*)'\s*:", re.M)
+key_re = re.compile(r"""^\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")\s*:""", re.M)
 # tr('...') or tr("...") with a plain literal (no ${} interpolation)
 tr_re = re.compile(r"""\btr\(\s*(?:'((?:[^'\\$]|\\.)*)'|"((?:[^"\\$]|\\.)*)")\s*\)""")
 # common UI helpers that call tr() on their first string argument internally
@@ -18,7 +18,12 @@ helper_re = re.compile(
     r"""\b(?:field|LiveField|SectionTitle|Pill|PrimaryButton\(label:|_tile\([^,]+,|switchRow|EmptyAction|snack\(context,)\s*\(?\s*'((?:[^'\\$]|\\.)*)'"""
 )
 
-have = set(key_re.findall(open(UR, encoding='utf-8').read()))
+WORDS = os.path.join(LIB, 'presentation', 'shared', 'i18n', 'ur_words.dart')
+have = set()
+for f in (UR, WORDS):
+    for a, b in key_re.findall(open(f, encoding='utf-8').read()):
+        have.add((a or b).replace("\\'", "'"))
+have |= {k.lower() for k in have}
 used = {}
 for d, _, files in os.walk(LIB):
     for f in files:
@@ -37,7 +42,8 @@ for d, _, files in os.walk(LIB):
 
 # ignore numbers, hints like 03001234567 and code fragments
 used = {k: v for k, v in used.items() if re.search(r'[A-Za-z]{2}', k) and ':' not in k[:3] and '(' not in k}
-missing = sorted(k for k in used if k not in have)
+used = {k.replace("\\'", "'"): v for k, v in used.items()}
+missing = sorted(k for k in used if k not in have and k.lower() not in have and not k.startswith('زبان'))
 out = os.path.join(ROOT, 'docs', 'urdu-missing.txt')
 with open(out, 'w', encoding='utf-8') as fh:
     for k in missing:

@@ -17,7 +17,7 @@ cd backend
 npm run demo:check
 ```
 
-`demo:check` runs 80 steps covering FR-01 to FR-54 and the NFR-02 tests with the demo accounts, including refusals (wrong password, mobile number already used, double booking). It must end with **`80 passed, 0 failed`**. The full mapping is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
+`demo:check` runs 132 steps covering FR-01 to FR-54, the 30-minute holds, warehouse space per type, the extra features below, the contact details asked at the first order and the NFR-02 tests, including refusals (wrong password, email already registered, wrong mobile number, double booking, expired pesticide). It must end with **`132 passed, 0 failed`**. The full mapping is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 Optional, for the NFR-01 proof (100 users booking, paying and ordering at the same time):
 
@@ -35,7 +35,12 @@ cd backend
 npm run seed:demo
 ```
 
-All demo accounts use the password **`Demo@12345`**. You can log in with the email or the mobile number, e.g. farmer `03001112233`. *(FR-01, FR-02)*
+All demo accounts use the password **`Demo@12345`**. Log in with the email, e.g. `farmer.demo@agrisphere.test`. *(FR-01, FR-02)*
+
+- **Sign-up asks only for name, email and password.** The email is what we verify (a code is sent to it), so there is no phone field.
+- **The mobile number and address are asked once**, the first time the user books a machine, asks for storage, orders, or lists something for sale. They are saved on the profile, so the form does not come back. A new sign-up shows this form; the demo accounts already have both saved.
+- **Every demo owner and seller has the contact number 0319 5082175**, so the Call and WhatsApp buttons in the demo reach that phone. The Help button's WhatsApp uses the same number.
+- **Forgot your password while logged in?** Account → Change password → *Forgot password?* sends a code to the email.
 
 | Role | Email |
 |---|---|
@@ -158,9 +163,26 @@ Point out: Machinery Owners, Market Persons and Suppliers can also request space
 
 ---
 
+## Extra features worth showing (pick 2–3 if time allows)
+
+| Feature | Where | What to say |
+|---|---|---|
+| **Fertilizer calculator** | Farmer → More → *Fertilizer calculator* (or Marketplace → Inputs → *How many bags do I need?*) | "5 acres of wheat needs 5 bags DAP and 10 bags Urea." The cheapest suppliers in stock are listed; *Add all to cart* holds the stock for 30 minutes. |
+| **Availability calendar** | Any machine page, any warehouse page | Green / amber / red days. The warehouse shows free tons per day for each storage type, so the farmer picks a free date before asking. |
+| **Per-acre price and group booking** | Book *Massey Ferguson 385* → *Acre* | Price per acre, transport charge and diesel estimate. *Add a neighbour*: each pays their own acres and the transport is split. |
+| **Sell from storage** | Farmer → My storage → stored potato → *Sell from storage* | The stored crop goes on the marketplace and buyers collect it from the warehouse. |
+| **Price alert** | Same booking → *Price alert for my crop* (or More → *Price alerts*) | "Tell me when potato is above Rs 70/kg." The farmer gets a notification when the market reaches it. |
+| **Warehouse receipt with QR** | Stored booking → *Warehouse receipt (PDF)* | Scan the QR with any phone: the page says whether the receipt is genuine and whether the crop is still in store. It can be shown to a buyer or a bank. |
+| **Reading alerts** | Warehouse owner adds a reading of 12 °C for potato | Farmer and owner are warned at once: "above the safe 2–5 °C". |
+| **Batch and expiry** | Supplier → Add product | An expired pack cannot be listed or sold; the expiry date shows on the product. *Verified only* filter in the input marketplace. |
+| **Usage chart** | Machinery owner home, warehouse owner home | "Massey Ferguson busy 10 of 30 days", warehouses on average 53% full. |
+
+> The receipt QR opens a page on the backend computer, so the phone that scans it must reach that computer (same Wi-Fi), or the backend must be online.
+
 ## 5. Closing (30 seconds)
 
 - Switch the app to **Urdu** (top bar) to show the full Urdu interface with the Nastaliq font. This answers the language NFR.
+  Notifications and server messages also come in Urdu, and the speaker button reads Urdu in Urdu mode (on the phone, install the Google Urdu voice first: Settings → Text-to-speech → Google → Voice data → Urdu). In English mode it reads only English.
 - Show a notification arriving after any action above. *(FR-54)*
 
 ## If something goes wrong

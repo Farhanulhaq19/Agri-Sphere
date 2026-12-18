@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:agrisphere/core/services/weather.dart';
-import 'package:agrisphere/core/widgets/app_extras.dart';
-import 'package:agrisphere/core/widgets/app_ui.dart';
-import 'package:agrisphere/core/widgets/location.dart';
-import 'package:agrisphere/core/widgets/ux.dart';
+import 'package:agrisphere/services/device/weather.dart';
+import 'package:agrisphere/presentation/shared/widgets/app_extras.dart';
+import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
+import 'package:agrisphere/presentation/shared/widgets/location.dart';
+import 'package:agrisphere/presentation/shared/widgets/ux.dart';
 
 Widget wrap(Widget child) => MaterialApp(home: Scaffold(body: SingleChildScrollView(child: child)));
 
