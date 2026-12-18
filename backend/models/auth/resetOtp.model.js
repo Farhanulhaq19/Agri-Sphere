@@ -1,3 +1,4 @@
+// resetOtp.model — DATA ACCESS LAYER (module: auth). Mongoose model(s) for MongoDB.
 const mongoose = require('mongoose');
 
 // One-time code for "forgot password". Separate from EmailOtp (signup) so the two flows never collide.
