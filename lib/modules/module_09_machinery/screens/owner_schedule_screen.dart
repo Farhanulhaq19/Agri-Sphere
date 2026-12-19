@@ -92,3 +92,37 @@ class _OwnerScheduleScreenState extends State<OwnerScheduleScreen> {
     );
   }
 }
+import 'package:flutter/material.dart';
+
+class OwnerScheduleScreen extends StatelessWidget {
+  const OwnerScheduleScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Owner Schedule'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: const [
+          ListTile(
+            leading: Icon(Icons.calendar_today),
+            title: Text('Monday'),
+            subtitle: Text('Tractor Maintenance - 10:00 AM'),
+          ),
+          ListTile(
+            leading: Icon(Icons.calendar_today),
+            title: Text('Tuesday'),
+            subtitle: Text('Field Inspection - 02:00 PM'),
+          ),
+          ListTile(
+            leading: Icon(Icons.calendar_today),
+            title: Text('Wednesday'),
+            subtitle: Text('Fertilizer Delivery - 11:00 AM'),
+          ),
+        ],
+      ),
+    );
+  }
+}
