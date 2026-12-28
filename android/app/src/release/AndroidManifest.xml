@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release builds: https everywhere, except plain http to the demo laptop on the local Wi-Fi
+         (see res/xml/network_security_config.xml). Once the backend is online (https), nothing else is needed. -->
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>

@@ -1,0 +1,7 @@
+lib/presentation/admin/screens/admin_home_screen.dart:412	${l['sellerName'] ?? ''} · ${rs(toNum(l['pricePerKg']))}/${l['unit'] ?? 'kg'} · ${toNum(l['quantityKg']).round()} left	[left]
+lib/presentation/product_selling/widgets/invoice.dart:11	AgriSphere invoice #${o['number']}	[invoice]
+lib/presentation/shared/widgets/app_ui.dart:601	Is the backend running (npm start)?	[start]
+lib/presentation/shared/widgets/language_gate.dart:81	زبان منتخب کریں  •  Choose language	[Choose language]
+lib/presentation/shared/widgets/location.dart:199	OpenStreetMap	[OpenStreetMap]
+lib/presentation/shared/widgets/location.dart:358	OpenStreetMap contributors	[OpenStreetMap contributors]
+lib/presentation/warehouse/screens/storage_receipt.dart:13	AgriSphere warehouse receipt ${r['receiptNo']}	[receipt]
