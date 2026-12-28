@@ -5,7 +5,8 @@ services:
     name: agrisphere-api
     runtime: node
     rootDir: backend
-    buildCommand: npm ci
+    # install, then create the demo accounts + data (safe to repeat: it rebuilds only the demo users' data)
+    buildCommand: npm ci && node scripts/seed-demo.js
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeploy: true
@@ -16,7 +17,9 @@ services:
         sync: false
       - key: JWT_SECRET           # long random text
         generateValue: true
-      - key: ANTHROPIC_API_KEY    # AgriChatBot + Crop Doctor
+      - key: AI_PROVIDER          # AgriChatBot: free Groq key from console.groq.com
+        value: groq
+      - key: GROQ_API_KEY
         sync: false
       - key: FIREBASE_SERVICE_ACCOUNT_JSON  # paste the whole service-account JSON (push notifications)
         sync: false
@@ -30,8 +33,6 @@ services:
         sync: false
       - key: DEV_MODE
         value: "false"
-      - key: SEED_DEMO_DATA
-        value: "true"
       - key: CORS_ORIGIN
         value: "*"
     # Photos are stored on disk. Render's free disk is wiped on every deploy/restart;

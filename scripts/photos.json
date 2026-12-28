@@ -1,0 +1,53 @@
+{
+  "_about": "Photo slots used by the app and the demo data. scripts/download_photos.ps1 fills each one with a free photo from Wikimedia Commons (search text below). Until then a placeholder picture is used.",
+  "photos": {
+    "farmer_1":       { "search": "Pakistani farmer wheat field",            "placeholder": "role_farmer.png" },
+    "farmer_2":       { "search": "farmer Punjab Pakistan",                  "placeholder": "hero_field.png" },
+    "farmer_3":       { "search": "farmer harvesting wheat Pakistan",        "placeholder": "hero_tractor.png" },
+    "farmer_4":       { "search": "Pakistani farmer",              "placeholder": "role_farmer.png" },
+
+    "tile_sell":      { "search": "vegetable market stall potatoes onions",  "placeholder": "hero_market.png" },
+    "tile_buy":       { "search": "grain sacks market",                      "placeholder": "role_market.png" },
+    "tile_tractor":   { "search": "red tractor",                 "placeholder": "hero_tractor.png" },
+    "tile_storage":   { "search": "warehouse sacks grain storage",           "placeholder": "hero_warehouse.png" },
+    "tile_crops":     { "search": "green wheat field",                       "placeholder": "hero_field.png" },
+    "tile_orders":    { "search": "truck loaded vegetables",                 "placeholder": "role_farmer.png" },
+    "tile_ask":       { "search": "farmer using mobile phone field",         "placeholder": "role_expert.png" },
+    "tile_help":      { "search": "agriculture extension worker farmers",    "placeholder": "role_expert.png" },
+    "tile_harvester": { "search": "combine harvester wheat",                 "placeholder": "role_machinery.png" },
+    "tile_money":     { "search": "Pakistani rupee banknotes",               "placeholder": "role_market.png" },
+    "tile_fertilizer":{ "search": "fertilizer bags",                         "placeholder": "role_supplier.png" },
+    "tile_seeds":     { "search": "seeds in hand sowing",                    "placeholder": "role_supplier.png" },
+    "tile_labour":    { "search": "workers carrying sacks",                  "placeholder": "role_warehouse.png" },
+    "tile_expert":    { "search": "agronomist inspecting crop leaves",       "placeholder": "role_expert.png" },
+
+    "wheat":          { "search": "wheat grain heap",                        "placeholder": "hero_field.png" },
+    "rice":           { "search": "basmati rice grains",                     "placeholder": "hero_market.png" },
+    "potato":         { "search": "fresh potatoes",                          "placeholder": "hero_market.png" },
+    "onion":          { "search": "red onions market",                       "placeholder": "hero_market.png" },
+    "tomato":         { "search": "fresh tomatoes",                          "placeholder": "hero_market.png" },
+    "kinnow":         { "search": "kinnow mandarin oranges",                 "placeholder": "hero_market.png" },
+    "maize":          { "search": "maize corn cobs",                         "placeholder": "hero_field.png" },
+    "cotton":         { "search": "cotton bolls field",                      "placeholder": "hero_field.png" },
+    "chilli":         { "search": "red chilli peppers drying",               "placeholder": "hero_market.png" },
+    "mango":          { "search": "Chaunsa mango",                           "placeholder": "hero_market.png" },
+    "dap":            { "search": "DAP fertilizer bag",                      "placeholder": "role_supplier.png" },
+    "urea":           { "search": "urea fertilizer bags",                    "placeholder": "role_supplier.png" },
+    "maize_seed":     { "search": "maize seeds",                             "placeholder": "role_supplier.png" },
+    "sprayer":        { "search": "knapsack sprayer",                        "placeholder": "role_supplier.png" },
+
+    "tractor_1":      { "search": "Massey Ferguson tractor",                 "placeholder": "hero_tractor.png" },
+    "tractor_2":      { "search": "red tractor farm",                        "placeholder": "hero_tractor.png" },
+    "tractor_3":      { "search": "tractor with trolley Pakistan",           "placeholder": "hero_tractor.png" },
+    "harvester":      { "search": "combine harvester",                       "placeholder": "role_machinery.png" },
+    "boom_sprayer":   { "search": "tractor boom sprayer",                    "placeholder": "role_machinery.png" },
+    "thresher":       { "search": "wheat thresher machine",                  "placeholder": "role_machinery.png" },
+    "rotavator":      { "search": "rotavator tractor",                       "placeholder": "hero_tractor.png" },
+    "seed_drill":     { "search": "seed drill tractor",                      "placeholder": "hero_tractor.png" },
+    "water_pump":     { "search": "tube well water pump agriculture",        "placeholder": "role_machinery.png" },
+
+    "warehouse_1":    { "search": "grain warehouse interior",                "placeholder": "hero_warehouse.png" },
+    "cold_storage":   { "search": "cold storage potatoes",                   "placeholder": "hero_warehouse.png" },
+    "grain_silo":     { "search": "grain silos",                             "placeholder": "role_warehouse.png" }
+  }
+}

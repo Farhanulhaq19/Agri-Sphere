@@ -27,13 +27,14 @@ All accounts use the password **`Demo@12345`** (change it with `DEMO_PASSWORD` i
 | Expert | `expert.demo@agrisphere.test` | One open farmer question to answer |
 | Machinery owner | `machinery.demo@agrisphere.test` | 3 machines, an accepted booking, a technician |
 | Warehouse owner | `warehouse.demo@agrisphere.test` | 2 warehouses, a stored booking with readings and part payment |
+| **All-in-one business** | `farhan@gmail.com` | Farmer + Market Person + Supplier + Machinery + Warehouse in one account: 5 crops at different stages, 26 sales over 4 months (earnings chart), 5 machines with 8 bookings, 2 warehouses with 4 storage bookings. Switch role from Profile → Current role ▾ |
 | Admin | `admin.demo@agrisphere.test` | Charts, payment queue, users, listing moderation, activity log |
 
 ## 3. Suggested demo flow (≈10 min)
 
 1. **Buyer** → Marketplace: banners, categories, *Best deals*, filters, voice search → open *Sehar Wheat* → price vs market, reviews, seller card → **Buy now** → checkout with Easypaisa → upload screenshot.
 2. **Admin** → *Payments* tab → open the receipt → **Approve** → *Activity* tab shows the log.
-3. **Farmer** → Dashboard: weather tips, needs-attention, crop progress, tick a task → **AgriChatBot** ("My wheat has yellow stripes") → **Crop Doctor** (photo of a leaf).
+3. **Farmer** → Dashboard: weather tips, needs-attention, crop progress, tick a task → **AgriChatBot** ("My wheat has yellow stripes").
 4. **Farmer** → Rent machinery → *Near me* → tractor → map, chat with owner → booking → pay.
 5. **Warehouse owner** → stored booking → add a temperature reading.
 6. Switch the app to **Urdu** and make the text bigger from the top bar.

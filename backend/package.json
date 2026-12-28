@@ -6,6 +6,8 @@
     "start": "node server.js",
     "test": "node --test test/utils.test.js",
     "seed:demo": "node scripts/seed-demo.js",
+    "demo:check": "node scripts/demo-check.js",
+    "load:test": "node scripts/load-test.js",
     "thumbs": "node scripts/make-thumbs.js"
   },
   "dependencies": {
@@ -23,5 +25,8 @@
     "sharp": "^0.35.5",
     "socket.io": "^4.8.4",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
   }
 }

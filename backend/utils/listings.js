@@ -1,8 +1,9 @@
-const { Listing, Profile } = require('../models/agri');
+const { Listing } = require('../models/product_selling/listing.model'); const { Profile } = require('../models/auth/profile.model');
 const { bad } = require('./http');
 const { cleanPhotos } = require('./uploads');
 const { num } = require('./geo');
 const { requirePhone, cleanPhone, PK_MOBILE } = require('./phone');
+const { stockPhoto } = require('./crops');
 
 // Used by farmers (produce) and suppliers (farm inputs)
 async function createListing(me, b) {
@@ -14,6 +15,9 @@ async function createListing(me, b) {
   const profile = me.demo ? null : await Profile.findOne({ user: me.id });
   const supplier = me.role === 'supplier';
   const sellerPhone = await requirePhone(me, b.phone, profile);
+  // no photo taken? show a stock photo of the crop so buyers still see what it is
+  let photos = cleanPhotos(b.photos);
+  if (!photos.length) { const s = stockPhoto(b.title); if (s) photos = [s]; }
   return Listing.create({
     sellerPhone,
     seller: me.id,
@@ -23,6 +27,7 @@ async function createListing(me, b) {
     location: b.location || (profile && profile.city) || 'Islamabad',
     title: String(b.title).trim(),
     category: b.category || (supplier ? 'Seeds' : 'Grains'),
+    crops: cleanCrops(b.crops),
     brand: b.brand || '',
     unit: b.unit || 'kg',
     grade: b.grade || 'Grade A',
@@ -30,18 +35,36 @@ async function createListing(me, b) {
     quantityKg: qty,
     availableUntil: b.availableUntil ? new Date(b.availableUntil) : undefined,
     description: b.description || '',
-    photos: cleanPhotos(b.photos),
+    photos,
     lat: num(b.lat),
     lng: num(b.lng),
     address: String(b.address || '').slice(0, 160),
     verified: supplier ? !!(profile && profile.verified) : true,
+    batchNo: supplier ? String(b.batchNo || '').trim().slice(0, 40) : undefined,
+    expiryDate: supplier ? cleanExpiry(b.expiryDate) : undefined,
     rating: 0,
     reviews: 0
   });
 }
 
+// inputs: expiry date printed on the pack; an expired pack cannot be listed
+function cleanExpiry(v) {
+  if (v === undefined || v === null || v === '') return undefined;
+  const d = new Date(v);
+  if (isNaN(d.getTime())) throw bad('Enter a valid expiry date');
+  if (d.getTime() < Date.now()) throw bad('This product has already expired');
+  return d;
+}
+
+// FR-43: crops a seed / fertilizer / pesticide is suitable for
+function cleanCrops(v) {
+  const list = Array.isArray(v) ? v : String(v || '').split(',');
+  return [...new Set(list.map(x => String(x).trim()).filter(Boolean).map(x => x.slice(0, 30)))].slice(0, 12);
+}
+
 // fields a seller may change later
 function applyListingEdit(l, b) {
+  if (b.crops !== undefined) l.crops = cleanCrops(b.crops);
   if (b.title !== undefined && String(b.title).trim()) l.title = String(b.title).trim();
   if (b.category !== undefined) l.category = b.category;
   if (b.grade !== undefined) l.grade = b.grade;
@@ -58,6 +81,8 @@ function applyListingEdit(l, b) {
   if (b.status && ['active', 'paused'].includes(b.status)) l.status = b.status;
   if (b.description !== undefined) l.description = b.description;
   if (b.brand !== undefined) l.brand = b.brand;
+  if (b.batchNo !== undefined) l.batchNo = String(b.batchNo || '').trim().slice(0, 40);
+  if (b.expiryDate !== undefined) l.expiryDate = cleanExpiry(b.expiryDate);
   if (b.photos !== undefined) l.photos = cleanPhotos(b.photos);
   if (b.phone !== undefined) {
     const p = cleanPhone(b.phone);

@@ -89,13 +89,18 @@ const KB = [
 3. After approval, bring the crop; you can see temperature and humidity readings in the app.` },
   { k: ['weather', 'rain', 'forecast'], min: 1, a: `The **dashboard** shows today's weather and a 4-day forecast for your location, with a farming tip (e.g. skip irrigation when rain is likely). Allow location access for the most accurate forecast.` },
   { k: ['price', 'rate', 'mandi'], min: 1, a: `For current prices, open **Price trends** in AgriSphere: it shows the last 90 days of prices on the platform and a short forecast. Always compare with your local mandi rate before selling.` },
-  { k: ['expert', 'doctor', 'help'], min: 1, a: `For a detailed answer from a person, use **Ask an Expert**. For a sick plant, use the **Crop Doctor**: take a clear photo of the affected leaves and get possible causes and treatment.` }
+  { k: ['expert', 'help', 'sick'], min: 1, a: `For a detailed answer from a person, use **Ask an Expert**. For a sick plant, describe the problem to an expert and attach a clear photo of the affected leaves.` }
 ];
 
 const FALLBACK = `I could not find a ready answer for that in my built-in guide.
 - Try asking about a crop and the problem, e.g. "yellow leaves on wheat" or "whitefly on cotton".
-- For a sick plant, use the **Crop Doctor** with a photo.
+- For a sick plant, describe the leaves (colour, spots, insects) or ask an expert.
 - For anything else, **Ask an Expert** - a human agronomist will reply.`;
+
+const FALLBACK_UR = `معذرت، اس سوال کا جواب میری کتاب میں نہیں ملا۔
+- فصل اور مسئلہ بتا کر پوچھیں، مثلاً "گندم کے پتے پیلے" یا "کپاس پر سفید مکھی"۔
+- بیمار پودے کے پتوں کا رنگ، دھبے یا کیڑے بتائیں۔
+- کسی اور بات کے لیے **ماہر سے پوچھیں** - زرعی ماہر جواب دے گا۔`;
 
 function answer(question, urdu) {
   const q = String(question || '').toLowerCase();
@@ -108,38 +113,8 @@ function answer(question, urdu) {
       bestScore = hits;
     }
   }
+  if (!best && urdu) return FALLBACK_UR;
   return best ? best.a : FALLBACK; // the app shows a 'built-in guide' label under the answer
 }
 
-// Most common problems per crop, used by the Crop Doctor when no vision model is available.
-const COMMON = {
-  wheat: ['Yellow (stripe) rust - yellow powdery stripes on leaves', 'Aphids - small green insects on leaves and ears', 'Nitrogen deficiency - pale yellow older leaves'],
-  rice: ['Blast - eye-shaped spots on leaves', 'Bacterial leaf blight - yellow leaf edges', 'Stem borer - dead hearts and white ears'],
-  cotton: ['Whitefly - tiny white insects under leaves', 'Pink bollworm - damaged bolls', 'Cotton leaf curl virus - curled, thick leaves'],
-  maize: ['Fall armyworm - holes and sawdust in the whorl', 'Zinc deficiency - white stripes on leaves'],
-  potato: ['Late blight - dark wet patches after fog', 'Early blight - brown spots with rings'],
-  tomato: ['Early blight - brown target-like spots', 'Leaf curl virus - small curled leaves', 'Fruit borer - holes in fruit'],
-  default: ['Fungal leaf spot', 'Sap-sucking insects (aphids, whitefly, jassid)', 'Nutrient deficiency (nitrogen, zinc)', 'Water stress (too much or too little water)']
-};
-
-function offlineDiagnosis(crop) {
-  const key = Object.keys(COMMON).find(k => String(crop || '').toLowerCase().includes(k)) || 'default';
-  return {
-    isPlantPhoto: true,
-    crop: crop || 'Unknown',
-    healthy: false,
-    problem: 'Photo check needs the AI model',
-    problemType: 'unknown',
-    confidence: 'low',
-    severity: 'none',
-    symptoms: ['The AI model is offline, so the photo could not be analysed automatically.', ...COMMON[key].map(p => 'Common in this crop: ' + p)],
-    cause: 'Compare your plant with the common problems listed above, or send the photo to an expert.',
-    treatment: ['Ask an expert with this photo before spraying anything.'],
-    organic: ['Remove badly affected leaves or plants to slow the spread.'],
-    prevention: ['Use healthy seed, balanced fertilizer and regular field checks.'],
-    askExpert: true,
-    urduSummary: 'اے آئی ماڈل اس وقت دستیاب نہیں۔ اوپر دی گئی عام بیماریوں سے موازنہ کریں یا یہ تصویر ماہر کو بھیجیں۔'
-  };
-}
-
-module.exports = { answer, offlineDiagnosis, KB };
+module.exports = { answer, KB };

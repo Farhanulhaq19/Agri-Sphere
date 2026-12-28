@@ -29,7 +29,7 @@
 | [docs/DEPLOY.md](docs/DEPLOY.md) | Going online: MongoDB Atlas, Render, APK, Firebase push |
 | [docs/SETUP.md](docs/SETUP.md) | Local setup notes |
 
-**Tests:** `npm test` in `backend` (19 unit tests), `flutter test` (17 tests), `npm run demo:check` (92 end-to-end requirement checks) and `npm run load:test` (100 concurrent users). **Urdu coverage:** `python scripts/check_urdu.py`.
+**Tests:** `npm test` in `backend` (19 unit tests), `flutter test` (27 tests, 10 of them for Urdu), `npm run demo:check` (132 end-to-end checks) and `npm run load:test` (100 concurrent users). **Urdu coverage:** `python scripts/check_urdu.py` (phrases) and `python scripts/check_urdu_full.py` (also server messages and notifications).
 
 ## Table of contents
 
@@ -65,10 +65,11 @@ AgriSphere brings these services into one app:
 - **Buy inputs:** fertilizer suppliers sell seeds, fertilizer and pesticides, tagged by the crops they suit, and offer expert services such as soil testing.
 - **Sell directly:** farmers list produce, market persons browse, negotiate offers, order and track pickup and delivery.
 - **No double booking:** items in the cart are held for the buyer for 30 minutes, and machinery and storage requests hold their slot or space for 30 minutes, then go back automatically.
+- **Smart tools:** a fertilizer calculator (crop + acres → bags → cheapest suppliers), availability calendars, per-acre machine pricing with group booking for neighbours, price alerts, selling stored crop straight from the warehouse, warehouse receipts with a QR check, alerts when storage readings go out of range, batch and expiry dates on inputs, and 30-day usage charts for owners.
 - **Live updates:** when availability or stock changes, every open app refreshes within about a second.
 - **Get advice and manage crops:** farmers ask experts, use the AgriChatBot and track crop tasks.
 
-The app supports **English and Urdu**, with right-to-left layout for Urdu.
+The app supports **English and Urdu**, with right-to-left layout for Urdu. Server messages and notifications are shown in Urdu too, and the speaker buttons read the screen in the app's language: Urdu with the phone's Urdu voice in Urdu mode (never English), English in English mode.
 
 ## User roles
 
@@ -86,9 +87,13 @@ One account can hold several roles and switch between them without logging out.
 
 ## Features by module
 
+**Part 1 (FYP demo) covers four modules: Machinery (09), Warehouse (10), Fertilizer Supplier (07) and the
+Marketplace (04 + 05 Orders & Checkout).** The other modules are built and tested too; the four above are the
+ones demonstrated with `docs/DEMO_PART1.md`.
+
 | # | Module | Highlights |
 |---|---|---|
-| 01 | **Auth & Profile** | Onboarding, sign up with **mobile number** (one account per number), log in with mobile number or email, strong password rule, email OTP verification, Google Sign-In, forgot / reset / change password, role selection and switching, notifications, account settings |
+| 01 | **Auth & Profile** | Onboarding, sign up with **email only** (verified with an OTP code), log in with email, strong password rule, Google Sign-In, forgot / reset / change password (with *Forgot password?* on Change password), mobile number and address asked once at the first order or booking and saved on the profile, role selection and switching, notifications, account settings |
 | 02 | **Dashboard** | Home dashboard and bottom navigation for farmers and buyers |
 | 03 | **Crops** | Smart crop calendar (full-season task plan per crop with real dates), weather-aware irrigation tips, crop photos |
 | 04 | **Marketplace** | Market persons can also sell, **"For my crop" filter for seeds / fertilizer / pesticides**, live stock updates, browse with photos, sort by newest / near me / price / rating, distance badges, product photo gallery and pickup map, sell produce with photos and map pin, offers, market average price |
@@ -108,7 +113,7 @@ The app is aligned with the requirements in our report (Chapter 3). The full map
 
 | Requirement | How it is checked | Result |
 |---|---|---|
-| FR-01 – FR-54 (all modules, all five stakeholders) | `npm run demo:check` | 92 / 92 checks pass, including refusals (wrong password, mobile number already used, weak password, double booking) |
+| FR-01 – FR-54 (all modules, all five stakeholders) | `npm run demo:check` | 132 / 132 checks pass, including refusals (wrong password, email already registered, wrong mobile number, weak password, double booking) |
 | NFR-01: 95% of booking, ordering and payment requests within 5 s, 100 concurrent users | `npm run load:test` | Pass: 100 users, 600 requests, 0 server errors, 98% within 5 s with a 3G estimate |
 | NFR-02: changes visible within 2 s | `npm run demo:check` | Another user's app is told in about 15 ms |
 | NFR-02: 10 users book the same slot at once → exactly one | `npm run demo:check` | 1 booked, 9 refused |
@@ -182,9 +187,11 @@ Admin, AI and Shared) has its own sub-folder in every layer.
 agrisphere/
 ├── lib/                                  Flutter app
 │   ├── main.dart                         App entry point
+│   ├── core/                             CROSS-LAYER CONFIG
+│   │   └── i18n/            English / Urdu text, language switching
 │   ├── presentation/                     PRESENTATION LAYER
-│   │   ├── shared/   theme/ widgets/ i18n/   Shared UI, English / Urdu
-│   │   ├── auth/            Login, signup, OTP, profile, roles
+│   │   ├── shared/          theme/, widgets/   Shared UI
+│   │   ├── auth/            Login, signup, OTP, profile, roles, session_helper.dart
 │   │   ├── machinery/       Browse, book, track · owner fleet, technicians, maintenance, earnings
 │   │   ├── warehouse/       Browse, request storage · owner warehouses, labour, payments
 │   │   ├── agri_inputs/     Supplier products, stock, orders · ask an expert
@@ -194,7 +201,7 @@ agrisphere/
 │   │   ├── admin/           Admin console
 │   │   └── ai/              AgriChatBot
 │   ├── business/                         BUSINESS LOGIC LAYER (one *_logic.dart per module)
-│   │   ├── auth/            auth_logic.dart, roles.dart, session_helper.dart
+│   │   ├── auth/            auth_logic.dart, roles.dart
 │   │   ├── machinery/ warehouse/ agri_inputs/ product_selling/
 │   │   ├── notifications/ farm/ admin/ ai/
 │   │   └── shared/          shared_logic.dart, validators.dart

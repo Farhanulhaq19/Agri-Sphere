@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release builds: https everywhere, except plain http to the demo laptop on the local Wi-Fi
+         (see res/xml/network_security_config.xml). Once the backend is online (https), nothing else is needed. -->
+    <!-- Backup off, and clear text off by default (the config file below only re-allows the demo laptop). -->
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>
