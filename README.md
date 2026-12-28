@@ -183,9 +183,11 @@ Admin, AI and Shared) has its own sub-folder in every layer.
 agrisphere/
 ├── lib/                                  Flutter app
 │   ├── main.dart                         App entry point
+│   ├── core/                             CROSS-LAYER CONFIG
+│   │   └── i18n/            English / Urdu text, language switching
 │   ├── presentation/                     PRESENTATION LAYER
-│   │   ├── shared/   theme/ widgets/ i18n/   Shared UI, English / Urdu
-│   │   ├── auth/            Login, signup, OTP, profile, roles
+│   │   ├── shared/          theme/, widgets/   Shared UI
+│   │   ├── auth/            Login, signup, OTP, profile, roles, session_helper.dart
 │   │   ├── machinery/       Browse, book, track · owner fleet, technicians, maintenance, earnings
 │   │   ├── warehouse/       Browse, request storage · owner warehouses, labour, payments
 │   │   ├── agri_inputs/     Supplier products, stock, orders · ask an expert
@@ -195,7 +197,7 @@ agrisphere/
 │   │   ├── admin/           Admin console
 │   │   └── ai/              AgriChatBot
 │   ├── business/                         BUSINESS LOGIC LAYER (one *_logic.dart per module)
-│   │   ├── auth/            auth_logic.dart, roles.dart, session_helper.dart
+│   │   ├── auth/            auth_logic.dart, roles.dart
 │   │   ├── machinery/ warehouse/ agri_inputs/ product_selling/
 │   │   ├── notifications/ farm/ admin/ ai/
 │   │   └── shared/          shared_logic.dart, validators.dart

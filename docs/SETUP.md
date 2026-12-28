@@ -23,6 +23,7 @@ The code follows five layers (see the Architecture section of README.md):
     lib/presentation/<module>/   screens and widgets (presentation layer)
     lib/business/<module>/       one *_logic.dart per module (business logic layer)
     lib/services/                REST client, push, realtime, weather (service layer)
+    lib/core/i18n/               English / Urdu text used by every layer
     backend/routes/<module>/     REST endpoints (service layer)
     backend/controllers/<module>/ endpoint logic (business logic layer)
     backend/models/<module>/     Mongoose models (data access layer)

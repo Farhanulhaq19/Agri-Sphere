@@ -274,7 +274,10 @@ class ApiService {
       final auth = await account.authentication;
       final idToken = auth.idToken;
       if (idToken == null) {
-        return const ApiResult(false, 'Could not get Google token');
+        return const ApiResult(
+          false,
+          'Google did not return a sign-in token. Check the internet and try again.',
+        );
       }
       return await _post('/auth/google', {
         'idToken': idToken,
@@ -282,7 +285,33 @@ class ApiService {
         'mode': signup ? 'signup' : 'login',
       });
     } catch (e) {
-      return ApiResult(false, 'Google sign-in failed: $e');
+      return ApiResult(false, _googleError(e));
     }
+  }
+
+  /// Plain-language message for the Android Google Sign-In plugin errors.
+  static String _googleError(Object e) {
+    final text = e.toString();
+    if (text.contains('ApiException: 10') ||
+        text.contains('DEVELOPER_ERROR')) {
+      // SHA-1 / package name of this build is not registered in Firebase.
+      return 'Google sign-in is not enabled for this build yet. '
+          'Use email and password, or register this app in Firebase and rebuild.';
+    }
+    if (text.contains('ApiException: 12501') ||
+        text.contains('sign_in_canceled')) {
+      return 'Google sign-in cancelled';
+    }
+    if (text.contains('network_error') ||
+        text.contains('Unable to resolve host') ||
+        text.contains('SocketException')) {
+      return 'No internet connection. Connect and try again.';
+    }
+    if (text.contains('ApiException: 12500') ||
+        text.contains('sign_in_failed')) {
+      return 'Google could not sign you in. Check that the phone has a Google '
+          'account signed in, then try again.';
+    }
+    return 'Google sign-in failed. Use email and password instead.';
   }
 }

@@ -5,6 +5,21 @@ To export images for the report, paste a block into <https://mermaid.live> and d
 
 ---
 
+## 0. Five layers in the code (where to look for each one)
+
+Every feature module has a folder in each layer, so a marker can follow one request from the screen to MongoDB:
+
+| Layer | Part 1 modules use… | Example file |
+|---|---|---|
+| Presentation | screens and widgets only — no URLs, no JSON | `lib/presentation/machinery/screens/` |
+| Business logic | one `<module>_logic.dart` per module in the app, one controller per module in the API | `lib/business/warehouse/warehouse_logic.dart` · `backend/controllers/warehouse/warehouse.controller.js` |
+| Service | REST client `AgriApi` in the app, Express route files in the API | `lib/services/api/agri_api.dart` · `backend/routes/warehouse/warehouse.routes.js` |
+| Data access | Mongoose models, one per collection | `backend/models/warehouse/` |
+| Data | connection and the MongoDB database | `backend/config/database.js` |
+
+Shared text (English / Urdu) lives in `lib/core/i18n/` and may be read by every layer.
+Imports only go one way: presentation → business → services. A business or service file never imports a screen.
+
 ## 1. System architecture
 
 ```mermaid

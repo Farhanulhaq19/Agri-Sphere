@@ -226,7 +226,7 @@ class _ConsultationChatScreenState extends State<ConsultationChatScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.15),
+                          color: Colors.white.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(14)),
                       child: Row(children: [
                         const Icon(Icons.eco, color: Colors.white, size: 18),
