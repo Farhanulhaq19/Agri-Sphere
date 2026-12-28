@@ -119,3 +119,98 @@ class TechniciansScreen extends StatelessWidget {
     );
   }
 }
+
+
+import 'package:flutter/material.dart';
+
+class Technician {
+  final String name, skill, area;
+  final bool available;
+  const Technician(this.name, this.skill, this.area, this.available);
+}
+
+class TechnicianScreen extends StatefulWidget {
+  const TechnicianScreen({super.key});
+
+  @override
+  State<TechnicianScreen> createState() => _TechnicianScreenState();
+}
+
+class _TechnicianScreenState extends State<TechnicianScreen> {
+  // Sample data: replace with your database or API data
+  static const _technicians = [
+    Technician('Ali Raza', 'Tractor repair', 'Sahiwal', true),
+    Technician('Imran Khan', 'Tube well motor', 'Okara', true),
+    Technician('Usman Ahmed', 'Harvester repair', 'Multan', false),
+  ];
+
+  String _query = '';
+  final Set<String> _requested = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _query.trim().toLowerCase();
+    final list = _technicians
+        .where((t) => '${t.name} ${t.skill} ${t.area}'.toLowerCase().contains(q))
+        .toList();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Technicians'),
+        backgroundColor: Colors.green.shade800,
+        foregroundColor: Colors.white,
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: TextField(
+              decoration: const InputDecoration(
+                hintText: 'Search by name, skill or area',
+                prefixIcon: Icon(Icons.search),
+                border: OutlineInputBorder(),
+              ),
+              onChanged: (v) => setState(() => _query = v),
+            ),
+          ),
+          Expanded(
+            child: list.isEmpty
+                ? const Center(child: Text('No technician found. Try another word.'))
+                : ListView.separated(
+                    itemCount: list.length,
+                    separatorBuilder: (_, __) => const Divider(height: 1),
+                    itemBuilder: (context, i) {
+                      final t = list[i];
+                      final sent = _requested.contains(t.name);
+                      return ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor: Colors.green.shade100,
+                          child: const Icon(Icons.build),
+                        ),
+                        title: Text(t.name),
+                        subtitle: Text('${t.skill}, ${t.area}'),
+                        trailing: FilledButton(
+                          onPressed: !t.available || sent
+                              ? null
+                              : () {
+                                  setState(() => _requested.add(t.name));
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text('Request sent to ${t.name}')),
+                                  );
+                                },
+                          child: Text(!t.available
+                              ? 'Busy'
+                              : sent
+                                  ? 'Sent'
+                                  : 'Request'),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
