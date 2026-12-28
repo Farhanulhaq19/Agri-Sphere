@@ -58,8 +58,14 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // R8 renames and strips unused code in the APK people install (Flutter adds its own keep rules;
+            // google_sign_in and firebase ship theirs). Debug builds stay unminified, so `flutter run` is unaffected.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 }

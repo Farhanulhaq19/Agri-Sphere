@@ -505,8 +505,8 @@ const postStorageBookingsReadings = h(async (req, res) => {
   if (b.readings.length > 60) b.readings = b.readings.slice(-60);
   await b.save();
   if (row.alert) {
-    notify(b.farmer, `Check your ${b.crop} in ${b.warehouseName}`, row.alert + '. The warehouse has been told.', 'storage', String(b._id));
-    notify(b.owner, `Reading out of range: ${b.crop} #${b.number}`, row.alert + '. Please fix it and add a new reading.', 'storage', String(b._id));
+    await notify(b.farmer, `Check your ${b.crop} in ${b.warehouseName}`, row.alert + '. The warehouse has been told.', 'storage', String(b._id));
+    await notify(b.owner, `Reading out of range: ${b.crop} #${b.number}`, row.alert + '. Please fix it and add a new reading.', 'storage', String(b._id));
   }
   res.status(201).json(bkOut(b));
 });
@@ -640,7 +640,7 @@ const postStorageSell = h(async (req, res) => {
   });
   l.fromStorage = { bookingId: String(sb._id), warehouseName: sb.warehouseName };
   await l.save();
-  if (sb.owner) notify(sb.owner, 'Stored crop listed for sale', `${req.me.name} listed ${kg} kg of ${sb.crop} from storage #${sb.number}. Buyers may come to collect it.`, 'storage', String(sb._id));
+  if (sb.owner) await notify(sb.owner, 'Stored crop listed for sale', `${req.me.name} listed ${kg} kg of ${sb.crop} from storage #${sb.number}. Buyers may come to collect it.`, 'storage', String(sb._id));
   res.status(201).json(out(l));
 });
 

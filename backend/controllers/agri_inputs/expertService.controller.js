@@ -104,7 +104,11 @@ const updateExpertRequestsById = h(async (req, res) => {
   if (r.status !== 'requested') throw bad('You can only edit a request that is still waiting');
   const b = req.body || {};
   if (b.crop !== undefined) { const c = text(b.crop, 40); if (!c) throw bad('Enter your crop'); r.crop = c; }
-  if (b.message !== undefined) { const m = text(b.message, 400); if (m.length < 10) throw bad('Describe what you need (at least 10 characters)'); r.message = m; }
+  if (b.message !== undefined) {
+    const m = text(b.message, 400);
+    if (m.length < 10) throw bad('Describe what you need (at least 10 characters)');
+    r.message = m;
+  }
   await r.save();
   res.json(out(r));
 });

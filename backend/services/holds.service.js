@@ -7,7 +7,12 @@ const { CartItem } = require('../models/product_selling/cart.model');
 const { Listing } = require('../models/product_selling/listing.model');
 const H = require('../config/holds');
 
-const notifyLater = (...a) => require('./notification.service').notify(...a).catch(() => {});
+// notifications are best-effort: a failed one must never stop a hold from being released
+async function notifyLater(...a) {
+  try {
+    await require('./notification.service').notify(...a);
+  } catch (e) { /* best effort */ }
+}
 
 async function sweepCarts(filter = {}) {
   const now = new Date();
@@ -20,7 +25,7 @@ async function sweepCarts(filter = {}) {
     if (!row) continue;
     n++;
     if (row.heldKg > 0) await Listing.updateOne({ _id: row.listing }, { $inc: { quantityKg: row.heldKg } });
-    if (!filter.owner) notifyLater(row.owner, 'Cart item released', 'An item stayed in your cart for ' + H.CART_HOLD_MIN + ' minutes and went back on sale.', 'order', String(row.listing));
+    if (!filter.owner) await notifyLater(row.owner, 'Cart item released', 'An item stayed in your cart for ' + H.CART_HOLD_MIN + ' minutes and went back on sale.', 'order', String(row.listing));
   }
   return n;
 }
@@ -36,8 +41,8 @@ async function sweepMachineRequests() {
       { returnDocument: 'after' }
     );
     if (!b) continue;
-    notifyLater(b.farmer, 'Booking request expired', `${b.machineName}: the owner did not answer in ${H.MACHINE_REQUEST_HOLD_MIN} minutes, so the slot was released. You can book again.`, 'machinery', String(b._id));
-    notifyLater(b.owner, 'Booking request expired', `${b.farmerName}'s request for ${b.machineName} expired`, 'machinery', String(b._id));
+    await notifyLater(b.farmer, 'Booking request expired', `${b.machineName}: the owner did not answer in ${H.MACHINE_REQUEST_HOLD_MIN} minutes, so the slot was released. You can book again.`, 'machinery', String(b._id));
+    await notifyLater(b.owner, 'Booking request expired', `${b.farmerName}'s request for ${b.machineName} expired`, 'machinery', String(b._id));
   }
   return due.length;
 }
@@ -53,8 +58,8 @@ async function sweepStorageRequests() {
       { returnDocument: 'after' }
     );
     if (!b) continue;
-    notifyLater(b.farmer, 'Storage request expired', `${b.warehouseName}: the owner did not answer in ${H.STORAGE_REQUEST_HOLD_MIN} minutes, so the space was released. You can request again.`, 'warehouse', String(b._id));
-    notifyLater(b.owner, 'Storage request expired', `${b.farmerName}'s request for ${b.quantityTons} t expired`, 'warehouse', String(b._id));
+    await notifyLater(b.farmer, 'Storage request expired', `${b.warehouseName}: the owner did not answer in ${H.STORAGE_REQUEST_HOLD_MIN} minutes, so the space was released. You can request again.`, 'warehouse', String(b._id));
+    await notifyLater(b.owner, 'Storage request expired', `${b.farmerName}'s request for ${b.quantityTons} t expired`, 'warehouse', String(b._id));
   }
   return due.length;
 }
@@ -77,7 +82,7 @@ function startHoldSweeper() {
   if (timer) return;
   timer = setInterval(sweepAll, H.SWEEP_EVERY_SEC * 1000);
   timer.unref();
-  sweepAll();
+  sweepAll().catch((e) => console.error('hold sweep:', e.message));
 }
 
 module.exports = { sweepCarts, sweepMachineRequests, sweepStorageRequests, sweepAll, startHoldSweeper };

@@ -100,6 +100,7 @@ function getTransporter() {
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) return null;
   transporter = nodemailer.createTransport({
     service: 'gmail',
+    secure: true, // TLS from the first byte (port 465): codes and reset links never travel in clear text
     auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
   });
   return transporter;

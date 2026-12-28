@@ -27,7 +27,7 @@ async function checkPriceAlerts() {
     if (p >= a.targetPrice) {
       a.active = false;
       a.triggeredAt = new Date();
-      notify(a.owner, `${a.crop} is now Rs ${p}/kg`,
+      await notify(a.owner, `${a.crop} is now Rs ${p}/kg`,
         `Your target was Rs ${a.targetPrice}/kg.${a.storageBooking ? ' You can sell your stored crop from My storage in one tap.' : ' A good time to sell.'}`,
         'price_alert', a.storageBooking || '');
     }
