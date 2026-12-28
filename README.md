@@ -87,6 +87,10 @@ One account can hold several roles and switch between them without logging out.
 
 ## Features by module
 
+**Part 1 (FYP demo) covers four modules: Machinery (09), Warehouse (10), Fertilizer Supplier (07) and the
+Marketplace (04 + 05 Orders & Checkout).** The other modules are built and tested too; the four above are the
+ones demonstrated with `docs/DEMO_PART1.md`.
+
 | # | Module | Highlights |
 |---|---|---|
 | 01 | **Auth & Profile** | Onboarding, sign up with **email only** (verified with an OTP code), log in with email, strong password rule, Google Sign-In, forgot / reset / change password (with *Forgot password?* on Change password), mobile number and address asked once at the first order or booking and saved on the profile, role selection and switching, notifications, account settings |
