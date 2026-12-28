@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 
 String _digits(String p) => p.replaceAll(RegExp(r'[^0-9+]'), '');

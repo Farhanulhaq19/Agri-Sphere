@@ -8,7 +8,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, 'lib')
-UR = os.path.join(LIB, 'presentation', 'shared', 'i18n', 'ur.dart')
+UR = os.path.join(LIB, 'core', 'i18n', 'ur.dart')
 
 key_re = re.compile(r"""^\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")\s*:""", re.M)
 # tr('...') or tr("...") with a plain literal (no ${} interpolation)
@@ -18,7 +18,7 @@ helper_re = re.compile(
     r"""\b(?:field|LiveField|SectionTitle|Pill|PrimaryButton\(label:|_tile\([^,]+,|switchRow|EmptyAction|snack\(context,)\s*\(?\s*'((?:[^'\\$]|\\.)*)'"""
 )
 
-WORDS = os.path.join(LIB, 'presentation', 'shared', 'i18n', 'ur_words.dart')
+WORDS = os.path.join(LIB, 'core', 'i18n', 'ur_words.dart')
 have = set()
 for f in (UR, WORDS):
     for a, b in key_re.findall(open(f, encoding='utf-8').read()):

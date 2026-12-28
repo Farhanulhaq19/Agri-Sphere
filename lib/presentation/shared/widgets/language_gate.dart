@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:agrisphere/presentation/shared/widgets/farmer_photo.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/business/shared/shared_logic.dart';
 

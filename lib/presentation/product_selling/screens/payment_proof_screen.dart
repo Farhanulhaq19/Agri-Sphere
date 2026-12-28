@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/presentation/product_selling/screens/order_tracking_screen.dart';
 import 'package:agrisphere/business/product_selling/product_selling_logic.dart';

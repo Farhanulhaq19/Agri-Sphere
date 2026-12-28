@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/business/warehouse/warehouse_logic.dart';
 

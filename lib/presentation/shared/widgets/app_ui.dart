@@ -3,7 +3,7 @@ import 'package:agrisphere/presentation/shared/widgets/big_tiles.dart';
 import 'package:flutter/services.dart';
 import 'package:agrisphere/presentation/shared/widgets/ux.dart';
 
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/business/shared/shared_logic.dart';
 class C {
   static const green = Color(0xFF16803C);

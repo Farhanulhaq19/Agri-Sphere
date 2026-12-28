@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:agrisphere/presentation/product_selling/widgets/order_actions.dart';
 import 'package:agrisphere/presentation/product_selling/widgets/invoice.dart';
 import 'package:agrisphere/presentation/product_selling/widgets/review_card.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/presentation/product_selling/widgets/payment_card.dart';
 import 'package:agrisphere/business/product_selling/product_selling_logic.dart';

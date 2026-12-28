@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:agrisphere/presentation/shared/i18n/ur.dart';
-import 'package:agrisphere/presentation/shared/i18n/ur_patterns.dart';
-import 'package:agrisphere/presentation/shared/i18n/ur_words.dart';
+import 'package:agrisphere/core/i18n/ur.dart';
+import 'package:agrisphere/core/i18n/ur_patterns.dart';
+import 'package:agrisphere/core/i18n/ur_words.dart';
 
 /// Tiny built-in translator (English <-> Urdu). No extra packages needed.
 ///

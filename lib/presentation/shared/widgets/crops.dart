@@ -1,4 +1,4 @@
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 
 /// Common Pakistani crops, shared by quick sell, mandi rates and voice search.
 /// [price] is a usual mandi price (Rs/kg) used when AgriSphere has no recent listings.

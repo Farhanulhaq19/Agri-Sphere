@@ -1,6 +1,6 @@
 """Finds text that still shows (or is spoken) in English when the app is in Urdu.
 
-It copies the app's own tr() rules (lib/presentation/shared/i18n/app_lang.dart):
+It copies the app's own tr() rules (lib/core/i18n/app_lang.dart):
   1. the whole phrase is in kUrdu -> Urdu
   2. otherwise piece by piece with kUrdu + kUrduWords; if more than half of a long text
      (6+ words) is still English, the English original is kept.
@@ -18,7 +18,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, 'lib')
-I18N = os.path.join(LIB, 'presentation', 'shared', 'i18n')
+I18N = os.path.join(LIB, 'core', 'i18n')
 FILTER = sys.argv[1] if len(sys.argv) > 1 else ''
 
 pair = re.compile(r"""^\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")\s*:\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")""", re.M)
@@ -45,7 +45,7 @@ def look(p):
     return UR.get(p) or LOWER.get(p.lower())
 
 
-# server messages with names or numbers inside (lib/presentation/shared/i18n/ur_patterns.dart)
+# server messages with names or numbers inside (lib/core/i18n/ur_patterns.dart)
 PATTERNS = []
 for m in re.finditer(r"""\(RegExp\(r(['"])(.*?)\1\),\s*'((?:[^'\\]|\\.)*)'\)""",
                      open(os.path.join(I18N, 'ur_patterns.dart'), encoding='utf-8').read(), re.S):

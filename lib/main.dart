@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/theme/app_theme.dart';
 import 'package:agrisphere/presentation/shared/widgets/ux.dart';
 import 'package:agrisphere/presentation/shared/widgets/language_gate.dart';

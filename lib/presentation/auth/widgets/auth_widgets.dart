@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:agrisphere/presentation/shared/widgets/lang_button.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/theme/app_theme.dart';
 
 String roleDisplay(String role) => tr(_roleDisplayEn(role));

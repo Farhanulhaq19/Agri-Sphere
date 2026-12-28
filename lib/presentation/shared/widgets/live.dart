@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:agrisphere/business/shared/shared_logic.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 
 /// NFR-02: refresh a screen when another user changes machinery availability,
 /// warehouse space or product stock (the server sends 'catalog:changed').

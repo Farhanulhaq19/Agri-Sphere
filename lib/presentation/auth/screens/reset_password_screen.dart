@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:agrisphere/presentation/shared/theme/app_theme.dart';

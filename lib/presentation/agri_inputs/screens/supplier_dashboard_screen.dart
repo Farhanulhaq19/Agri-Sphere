@@ -6,7 +6,7 @@ import 'package:agrisphere/presentation/agri_inputs/screens/expert_services_scre
 import 'package:agrisphere/presentation/warehouse/screens/my_storage_screen.dart';
 import 'package:agrisphere/presentation/warehouse/screens/warehouse_browse_screen.dart';
 import 'package:agrisphere/presentation/ai/screens/agri_chatbot_screen.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/business/agri_inputs/agri_inputs_logic.dart';
 

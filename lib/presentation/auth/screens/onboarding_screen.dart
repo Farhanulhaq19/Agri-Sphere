@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:agrisphere/presentation/shared/widgets/farmer_photo.dart';
 import 'package:agrisphere/presentation/shared/widgets/lang_button.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/theme/app_theme.dart';
 import 'package:agrisphere/presentation/auth/screens/login_screen.dart';
 import 'package:agrisphere/presentation/auth/screens/role_selection_screen.dart';

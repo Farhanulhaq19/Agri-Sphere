@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/presentation/auth/screens/account_screen.dart';
 import 'package:agrisphere/presentation/warehouse/screens/my_warehouses_screen.dart';

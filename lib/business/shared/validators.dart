@@ -1,4 +1,4 @@
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 class Validators {
   static final RegExp _name = RegExp(
     r'^[\p{L}]+(?: [\p{L}]+)*$',

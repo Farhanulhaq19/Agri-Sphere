@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:agrisphere/presentation/product_selling/screens/market_insight_screen.dart';
 import 'package:agrisphere/presentation/shared/widgets/ux.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/presentation/shared/widgets/contact_prompt.dart';
 import 'package:agrisphere/presentation/shared/widgets/location.dart';

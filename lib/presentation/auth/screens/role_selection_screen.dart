@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_extras.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/theme/app_theme.dart';
 import 'package:agrisphere/business/auth/roles.dart';
 import 'package:agrisphere/presentation/auth/widgets/auth_widgets.dart';

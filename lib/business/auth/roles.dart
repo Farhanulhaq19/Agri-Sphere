@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 
 /// Every role a person can pick. [value] is what the backend stores.
 class RoleInfo {

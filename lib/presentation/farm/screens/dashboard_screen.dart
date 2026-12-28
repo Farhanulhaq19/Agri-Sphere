@@ -5,7 +5,7 @@ import 'package:agrisphere/main.dart' show appNavigator;
 import 'dart:async';
 import 'package:agrisphere/presentation/product_selling/screens/market_insight_screen.dart';
 import 'package:agrisphere/presentation/ai/screens/agri_chatbot_screen.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/presentation/shared/widgets/location.dart';
 import 'package:agrisphere/presentation/shared/widgets/media.dart';

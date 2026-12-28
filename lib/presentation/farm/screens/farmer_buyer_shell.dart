@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:agrisphere/presentation/product_selling/widgets/product_card.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/presentation/farm/screens/dashboard_screen.dart';
 import 'package:agrisphere/presentation/farm/screens/my_crops_screen.dart';

@@ -4,7 +4,7 @@ import 'package:agrisphere/presentation/shared/widgets/live.dart';
 import 'package:agrisphere/presentation/shared/widgets/contact.dart';
 import 'package:agrisphere/presentation/notifications/screens/chat.dart';
 import 'package:agrisphere/presentation/product_selling/screens/favorites.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_extras.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/presentation/shared/widgets/location.dart';

@@ -1,5 +1,5 @@
 import 'package:agrisphere/presentation/auth/screens/role_gate_screen.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/auth/screens/role_picker_screen.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';

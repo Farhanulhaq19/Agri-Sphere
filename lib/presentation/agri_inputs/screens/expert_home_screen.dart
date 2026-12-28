@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:agrisphere/presentation/ai/screens/agri_chatbot_screen.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/presentation/auth/widgets/account_button.dart';
 import 'package:agrisphere/business/agri_inputs/agri_inputs_logic.dart';

@@ -2,8 +2,8 @@
 // Run with:  flutter test test/urdu_test.dart
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
-import 'package:agrisphere/presentation/shared/i18n/ur_patterns.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/ur_patterns.dart';
 import 'package:agrisphere/services/device/speak.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart' show fmtIso;
 import 'package:agrisphere/presentation/shared/widgets/contact.dart' show prettyPhone;

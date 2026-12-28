@@ -3,8 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
-import 'package:agrisphere/presentation/shared/i18n/ur.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/ur.dart';
 
 /// Reads text aloud with the phone's own (free, offline) voice, so people who cannot read
 /// can still use the app.

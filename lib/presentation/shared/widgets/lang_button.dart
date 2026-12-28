@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 
 /// Small pill that switches the app between English and Urdu.
 class LangButton extends StatelessWidget {

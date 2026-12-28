@@ -5,7 +5,7 @@ import 'package:agrisphere/presentation/agri_inputs/screens/ask_expert_screen.da
 import 'package:agrisphere/presentation/warehouse/screens/my_storage_screen.dart';
 import 'package:agrisphere/presentation/warehouse/screens/warehouse_browse_screen.dart';
 import 'package:agrisphere/presentation/ai/screens/agri_chatbot_screen.dart';
-import 'package:agrisphere/presentation/shared/i18n/app_lang.dart';
+import 'package:agrisphere/core/i18n/app_lang.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_extras.dart';
 import 'package:agrisphere/presentation/shared/widgets/app_ui.dart';
 import 'package:agrisphere/presentation/auth/widgets/account_button.dart';
