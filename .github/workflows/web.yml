@@ -1,0 +1,50 @@
+name: Web
+
+# Publishes the Flutter web app on GitHub Pages, so it can be opened from any browser:
+#   https://farhanulhaq19.github.io/Agri-Sphere/
+# The web app can point at any running API without a rebuild:
+#   https://farhanulhaq19.github.io/Agri-Sphere/?api=https://YOUR-API-URL
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build web app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.5'
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --release
+      - name: Fix the base path for a project site
+        run: |
+          sed -i 's#<base href="/">#<base href="/Agri-Sphere/">#' build/web/index.html
+          grep -q 'Agri-Sphere' build/web/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

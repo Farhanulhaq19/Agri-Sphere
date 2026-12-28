@@ -34,10 +34,9 @@ class ApiService {
   static final ApiService instance = ApiService._();
 
   /// Real phone: flutter run --dart-define=API_HOST=http://YOUR_PC_IP:5000
-  static const String _hostOverride = String.fromEnvironment('API_HOST');
-  static String get baseUrl => _hostOverride.isNotEmpty
-      ? '$_hostOverride/api'
-      : (kIsWeb ? 'http://localhost:5000/api' : 'http://10.0.2.2:5000/api');
+  /// Web: the address can also be given in the link (?api=https://...) and is remembered
+  /// (see `AgriApi.host`, which both clients share).
+  static String get baseUrl => '${AgriApi.host}/api';
   static const String googleWebClientId =
       '141130945534-413c2ou3jllmatikbuj92dd37un013e7.apps.googleusercontent.com';
 
