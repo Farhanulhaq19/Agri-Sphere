@@ -20,6 +20,8 @@ Future<void> main() async {
   await AppPrefs.load();
   await Speak.load();
   await UrduKeyboard.load();
+  // web: the ?api=... server address used last time, so a reload keeps working
+  await AgriApi.loadSavedHost();
   var handling = false;
   AgriApi.onSessionExpired = () async {
     if (handling) return;

@@ -6,10 +6,49 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AgriApi {
   /// Real phone / release build:
   ///   flutter run --dart-define=API_HOST=http://YOUR_PC_IP:5000
+  ///
+  /// Web builds are deployed once and can point at any server without rebuilding:
+  ///   https://USER.github.io/Agri-Sphere/?api=https://YOUR-API-URL
+  /// The address is remembered, so the next visit to the same site uses it too.
   static const String _hostOverride = String.fromEnvironment('API_HOST');
-  static String get host => _hostOverride.isNotEmpty
-      ? _hostOverride
-      : (kIsWeb ? 'http://localhost:5000' : 'http://10.0.2.2:5000');
+  static const String _savedHostKey = 'api_host';
+  static String? _savedHost;
+
+  static String get host {
+    if (_hostOverride.isNotEmpty) return _clean(_hostOverride);
+    if (kIsWeb) {
+      final q = Uri.base.queryParameters['api'];
+      if (q != null && q.trim().isNotEmpty) {
+        _savedHost = _clean(q);
+        // keep the address for the next visit (best effort: private mode blocks it)
+        SharedPreferences.getInstance()
+            .then((p) => p.setString(_savedHostKey, _savedHost!))
+            .catchError((_) => false);
+      }
+      if (_savedHost != null) return _savedHost!;
+      return 'http://localhost:5000';
+    }
+    return 'http://10.0.2.2:5000';
+  }
+
+  /// Loads the saved web server address (called once at start-up on the web).
+  static Future<void> loadSavedHost() async {
+    if (!kIsWeb || _hostOverride.isNotEmpty || _savedHost != null) return;
+    try {
+      _savedHost = (await SharedPreferences.getInstance()).getString(_savedHostKey);
+    } catch (_) {
+      // storage unavailable: fall back to localhost
+    }
+  }
+
+  static String _clean(String h) {
+    var s = h.trim();
+    while (s.endsWith('/')) {
+      s = s.substring(0, s.length - 1);
+    }
+    return s;
+  }
+
   static String get base => '$host/api/agri';
 
   /// Set after login so requests belong to the logged-in user.
