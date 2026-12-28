@@ -1,3 +1,4 @@
+// user.model — DATA ACCESS LAYER (module: auth). Mongoose model(s) for MongoDB.
 const mongoose = require('mongoose');
 
 // Every role a person can hold on AgriSphere. A user can hold several at once
@@ -28,6 +29,8 @@ userSchema.pre('validate', function () {
   const adminHere = this.role === 'Admin' && admins.includes(this.email);
   if (!this.roles.includes(this.role) && !adminHere) this.role = this.roles[0];
 });
+
+userSchema.index({ phone: 1 }); // mobile-number login (FR-02)
 
 const User = mongoose.models.User || mongoose.model('User', userSchema);
 User.ROLES = ROLES;
