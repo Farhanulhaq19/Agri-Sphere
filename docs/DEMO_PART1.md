@@ -26,7 +26,7 @@ cd backend
 npm run load:test
 ```
 
-It must end with **`NFR-01 PASS`**.
+It must end with **`NFR-01 PASS`**. Logins are rate-limited, so run `demo:check` before the load test, or wait 15 minutes after it.
 
 Then reset the demo data so the screens look clean:
 
@@ -190,3 +190,4 @@ Point out: Machinery Owners, Market Persons and Suppliers can also request space
 - A screen is empty: run `npm run seed:demo` again and pull down to refresh.
 - Login fails: check that `http://localhost:5000/api/health` shows `"db":"connected"`.
 - The phone can't reach the server: the phone and laptop must be on the same Wi-Fi, and the app's server address must be the laptop's IP.
+- **Continue with Google** in the APK on the phone needs the APK to be rebuilt after the SHA-1 was added in Firebase (see [DEPLOY.md](DEPLOY.md) step 4). If it still shows a message that Google is not enabled for this build, log in with email and password for the demo instead.
