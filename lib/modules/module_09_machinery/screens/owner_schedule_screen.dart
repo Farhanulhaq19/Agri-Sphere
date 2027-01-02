@@ -93,10 +93,4 @@ class _OwnerScheduleScreenState extends State<OwnerScheduleScreen> {
   }
 }
 
-                ]),
-              ),
-            ]),
-          );
-        },
-      );
-}
+              
