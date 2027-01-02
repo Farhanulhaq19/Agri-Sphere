@@ -13,6 +13,7 @@ class EarningsScreen extends StatefulWidget {
 }
 
 class _EarningsScreenState extends State<EarningsScreen> {
+// Earnings ka data
   late Future<dynamic> _f;
 
   @override
