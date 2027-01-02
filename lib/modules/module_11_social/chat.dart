@@ -353,3 +353,16 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 }
+          TextField(
+            controller: input,
+            decoration: InputDecoration(
+              hintText: 'Message',
+              suffixIcon: IconButton(
+                icon: const Icon(Icons.send),
+                onPressed: send,
+              ),
+            ),
+          ),
+        ]),
+      );
+}
