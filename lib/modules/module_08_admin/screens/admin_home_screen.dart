@@ -463,24 +463,4 @@ class _Logs extends StatelessWidget {
         },
       );
 }
-Widget buildLogsList(List logs) {
-  return ListView.builder(
-    padding: const EdgeInsets.all(12),
-    itemCount: logs.length,
-    itemBuilder: (context, i) {
-      final l = logs[i];
-      return Card(
-        child: ListTile(
-          title: Text('${l['action']}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if ('${l['detail'] ?? ''}'.isNotEmpty) Text('${l['detail']}', style: const TextStyle(fontSize: 12)),
-              Text(fmtIso(l['createdAt']), style: const TextStyle(fontSize: 11, color: C.grey)),
-            ],
-          ),
-        ),
-      );
-    },
-  );
-}
+
